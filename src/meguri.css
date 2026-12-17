@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/* ============================================================
+   八王子めぐり デザイン：和モダン・桑都
+   生成り（背景）× 墨（文字）× 朱（差し色）。文字は丸みのある Zen Maru Gothic で親しみやすく
+   写真は public/images/ に置く（ファイル名は README.txt を参照）
+   色を変えたいときは :root の値を書き換える
+   ============================================================ */
+:root {
+  /* 写真（高尾山の杉林・藍色の山並み・紅葉）に合わせた、少し青みのある配色 */
+  --kinari: #eff1eb; /* 白緑がかった生成り：ページの背景 */
+  --washi: #fafbf7; /* 和紙：カードの背景 */
+  --sumi: #232a26; /* 墨（杉の葉の影の色）：文字・主なボタン */
+  --usuzumi: #5e665f; /* 薄墨：補足の文字 */
+  --shu: #c0392b; /* 朱（紅葉の色）：差し色・ご当地グルメ */
+  --shu-soft: #f4e0dc;
+  --ai: #2d4566; /* 藍（遠くの山並みの色）：名所 */
+  --ai-soft: #e1e7ef;
+  --sugi: #2f4a37; /* 杉：ボタンのホバーなど */
+  --kincha: #a8742a; /* 金茶：チェーン店・催し */
+  --kincha-soft: #f3e9d6;
+  --line: #d3d8cc; /* 罫線 */
+  --mincho: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic UI", sans-serif; /* 見出し用（名前は前のまま） */
+  --gothic: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+  --fude: "Yuji Syuku", "Zen Maru Gothic", serif; /* 判子の筆文字 */
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--kinari);
+    color: var(--sumi);
+    font-family: var(--gothic);
+    font-weight: 500;
+    line-height: 1.75;
+    letter-spacing: 0.02em;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+}
+
+.page-width { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+
+/* ===== ヘッダー ===== */
+.hero {
+  position: relative;
+  padding: 84px 0 72px;
+  border-bottom: 1px solid var(--line);
+  /* 背景写真（高尾山から見た富士山と紅葉）。左側は生成りで覆って文字を読みやすくする */
+  background:
+    linear-gradient(90deg, var(--kinari) 30%, #eff1ebe0 46%, #eff1eb26 74%, #eff1eb00),
+    url("/images/RED1211034_TP_V.jpg") right 35% / cover no-repeat,
+    var(--kinari);
+}
+.hero-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.hero-kicker { margin: 0 0 10px; color: var(--shu); font-size: 13px; font-weight: 700; letter-spacing: 0.2em; }
+.hero h1 { margin: 0; font-family: var(--mincho); font-size: clamp(34px, 5vw, 58px); font-weight: 900; line-height: 1.15; letter-spacing: 0.06em; }
+.hero-sub { display: block; margin-bottom: 6px; font-size: 0.42em; font-weight: 600; letter-spacing: 0.4em; color: var(--usuzumi); }
+.hero-lead { margin: 18px 0 0; max-width: 560px; color: var(--sumi); font-size: 15px; }
+.hero-seal {
+  flex: 0 0 auto;
+  display: grid; place-items: center;
+  width: 108px; height: 108px;
+  border: 3px solid var(--shu); border-radius: 10px;
+  color: var(--shu);
+  font-family: var(--fude); font-size: 26px; line-height: 1.2; letter-spacing: 0.12em; text-align: center;
+  transform: rotate(-4deg);
+  background: #fafbf7d9;
+}
+
+/* ===== ナビ ===== */
+nav { position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--line); background: #eff1ebf2; backdrop-filter: blur(6px); }
+.nav-inner, .nav-links, .chip-row, .search-row, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.nav-inner { justify-content: space-between; min-height: 52px; }
+.nav-links { gap: 4px 26px; }
+.nav-links a { position: relative; padding: 14px 0; color: var(--sumi); text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; }
+.nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--shu); transform: scaleX(0); transition: transform .2s; }
+.nav-links a:hover::after { transform: scaleX(1); }
+.fav-count { color: var(--shu); font-size: 13px; letter-spacing: 0.08em; }
+
+/* ===== 見出し・セクション ===== */
+main { padding-block: 48px 80px; }
+section { margin-bottom: 72px; scroll-margin-top: 70px; } /* ナビの下に見出しが隠れないように */
+h2 {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 0 10px;
+  font-family: var(--mincho); font-size: 28px; font-weight: 700; line-height: 1.4; letter-spacing: 0.12em;
+}
+h2::before { content: ""; width: 10px; height: 10px; background: var(--shu); transform: rotate(45deg); flex: none; }
+h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.section-description { margin: 0 0 24px; color: var(--usuzumi); font-size: 14px; }
+
+/* ===== セクション上の写真帯 ===== */
+.photo-band {
+  position: relative; display: flex; align-items: flex-end;
+  height: 200px; margin-bottom: 22px; padding: 16px 20px;
+  border-radius: 6px; overflow: hidden;
+  background: var(--line) center / cover no-repeat;
+}
+.photo-band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #0000 40%, #0000008c); }
+.photo-band span { position: relative; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-shadow: 0 1px 4px #0008; }
+.band-food { background-color: #1d2430; background-image: url("/images/spkhachiojiIMG_5341_TP_V.jpg"); background-position: center 88%; }
+.band-course { background-color: var(--sugi); background-image: url("/images/ELL88_takaozannosandou20140723001_TP_V.jpg"); background-position: center 60%; }
+
+/* ===== 検索・絞り込み ===== */
+.controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; padding: 20px; border: 1px solid var(--line); background: var(--washi); }
+.search-row input { flex: 1; min-width: 280px; padding: 12px 16px; border: 1px solid var(--sumi); border-radius: 2px; background: white; outline: none; }
+.search-row input:focus { box-shadow: 0 0 0 3px var(--shu-soft); border-color: var(--shu); }
+.chip { border: 1px solid var(--line); border-radius: 2px; background: white; padding: 6px 14px; color: var(--sumi); font-size: 13px; font-weight: 700; text-decoration: none; letter-spacing: 0.04em; }
+.chip:hover { border-color: var(--sumi); }
+.chip.active { border-color: var(--sumi); background: var(--sumi); color: var(--washi); }
+
+/* ===== 一覧と地図 ===== */
+.split-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 28px; align-items: start; }
+.results { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.group-title { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-family: var(--mincho); font-size: 18px; font-weight: 700; letter-spacing: 0.08em; }
+.group-title.red { color: var(--shu); }
+.group-title.gold { color: var(--kincha); }
+
+/* ===== カード ===== */
+.card { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--washi); padding: 20px; transition: border-color .2s; }
+.card:hover { border-color: #a9b3a4; }
+.card h3 { margin: 2px 0; font-family: var(--mincho); font-size: 18px; font-weight: 700; line-height: 1.5; }
+.subtitle, .meta { margin: 0; color: var(--usuzumi); font-size: 13px; }
+.subtitle { color: var(--sumi); }
+.badge { display: inline-block; align-self: flex-start; border: 1px solid currentColor; border-radius: 2px; padding: 1px 8px; color: var(--sumi); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+.badge.red { color: var(--shu); }
+.badge.gold { color: var(--kincha); }
+.actions { margin-top: auto; padding-top: 8px; }
+.map-button { display: inline-block; border: 1px solid var(--sumi); border-radius: 2px; background: var(--sumi); color: var(--washi); padding: 7px 12px; font-size: 12px; font-weight: 700; text-decoration: none; letter-spacing: 0.04em; }
+.map-button:hover { background: var(--sugi); border-color: var(--sugi); }
+.route-button { display: inline-block; border: 1px solid var(--sumi); border-radius: 2px; background: transparent; color: var(--sumi); padding: 7px 12px; font-size: 12px; font-weight: 700; text-decoration: none; letter-spacing: 0.04em; }
+.route-button:hover { border-color: var(--shu); color: var(--shu); }
+.favorite-button { border: 1px solid var(--line); border-radius: 2px; background: transparent; color: var(--shu); padding: 6px 11px; font-size: 12px; font-weight: 700; }
+.favorite-button.saved { border-color: var(--shu); background: var(--shu); color: white; }
+.empty { align-items: flex-start; }
+
+/* ===== 地図パネル ===== */
+aside { position: sticky; top: 72px; max-height: calc(100vh - 90px); overflow-y: auto; border: 1px solid var(--line); background: var(--washi); padding: 20px; } /* 画面より高くならないよう中だけスクロール */
+aside > h3 { margin: 0 0 4px; font-family: var(--mincho); font-size: 20px; font-weight: 700; letter-spacing: 0.1em; }
+.nearby-title { margin: 20px 0 4px; font-family: var(--mincho); font-size: 16px; font-weight: 700; letter-spacing: 0.06em; }
+.nearby-item { margin-top: 10px; padding: 12px 0 12px 14px; border-left: 2px solid var(--ai); }
+.nearby-item h4 { margin: 4px 0 2px; font-size: 14px; }
+.nearby-item .route-button { margin-top: 8px; }
+.selected-shop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--shu); background: white; }
+.selected-shop h4 { margin: 0; font-family: var(--mincho); font-size: 16px; flex: 1; min-width: 160px; }
+
+/* モデルコースの立ち寄り順 */
+.course-steps { list-style: none; margin: 16px 0 0; padding: 0; counter-reset: step; }
+.course-steps li { position: relative; margin: 0; padding: 0 0 18px 42px; counter-increment: step; }
+.course-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--shu); color: white; font-size: 13px; font-weight: 700; }
+.course-steps li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 28px; bottom: 2px; width: 2px; background: var(--shu-soft); }
+.course-steps h4 { margin: 0; font-size: 14px; }
+.course-card .course-line { padding-top: 6px; border-top: 1px dashed var(--line); }
+
+/* ===== 地図 ===== */
+.map-wrap { margin: 12px 0 6px; }
+.map-box { height: 360px; border: 1px solid var(--line); overflow: hidden; z-index: 0; background: #eceee7; }
+/* 背景地図を薄墨（モノトーン）にして、朱や藍の点を目立たせる */
+.map-box .leaflet-gl-layer { filter: grayscale(1) sepia(0.08) hue-rotate(60deg) contrast(0.82) brightness(1.06); }
+.map-box .leaflet-control-attribution { font-size: 10px; background: #fafbf7cc; }
+.map-box .leaflet-bar a { border-radius: 2px; color: var(--sumi); }
+.map-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12px; color: var(--usuzumi); }
+.map-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.legend-course { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: 5px; border-radius: 50%; background: var(--shu); color: white; font-size: 10px; vertical-align: 0; }
+.station-label { pointer-events: none; }
+.station-label i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; background: var(--washi); border: 2px solid var(--sumi); }
+.station-label span { position: absolute; left: 8px; top: -10px; white-space: nowrap; font-family: var(--mincho); font-size: 12px; font-weight: 700; color: var(--sumi); text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+.course-pin span { display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--washi); border-radius: 50%; background: var(--shu); color: white; font-size: 13px; font-weight: 700; box-shadow: 0 1px 4px #0004; }
+.wa-tooltip { border: 1px solid var(--sumi); border-radius: 2px; background: var(--washi); color: var(--sumi); font-family: var(--gothic); font-weight: 700; box-shadow: none; }
+.km-label { background: var(--washi); border: 1px solid var(--ai); border-radius: 2px; color: var(--ai); font-weight: 700; font-size: 11px; padding: 1px 6px; box-shadow: none; }
+.km-label::before { display: none; }
+
+/* ===== 季節の催し ===== */
+.seasons { margin-bottom: 10px; }
+.months { margin-bottom: 20px; }
+.months .chip { min-width: 52px; text-align: center; }
+
+/* ===== スマホに保存 ===== */
+.install { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 16px; }
+.app-mark { display: grid; place-items: center; width: 52px; height: 52px; flex: 0 0 52px; border: 2px solid var(--shu); border-radius: 8px; color: var(--shu); font-family: var(--fude); font-size: 26px; }
+.install-copy { flex: 1; min-width: 220px; }
+.install-copy h3 { margin: 0 0 2px; font-size: 16px; }
+
+/* ===== フッター ===== */
+footer { border-top: 1px solid var(--line); padding: 32px 20px 40px; text-align: center; color: var(--usuzumi); font-size: 12px; }
+footer p { margin: 0; }
+.footer-title { margin-bottom: 6px !important; font-family: var(--mincho); font-size: 18px; font-weight: 700; color: var(--sumi); letter-spacing: 0.2em; }
+
+/* ===== スマホ・タブレット ===== */
+@media (max-width: 920px) {
+  .split-layout { grid-template-columns: 1fr; }
+  aside { position: static; max-height: none; }
+}
+@media (max-width: 640px) {
+  .page-width { width: min(100% - 28px, 1180px); }
+  .hero { padding-block: 44px 36px; background: linear-gradient(180deg, #eff1ebcc, #eff1ebf0 55%, var(--kinari)), url("/images/RED1211034_TP_V.jpg") center / cover no-repeat, var(--kinari); }
+  .hero-seal { display: none; }
+  .photo-band { height: 150px; }
+  .grid { grid-template-columns: 1fr; }
+  .search-row input { min-width: 100%; }
+  h2 { font-size: 22px; }
+  .controls { padding: 14px; }
+  /* ナビは横1列にして、はみ出した分は横スクロール */
+  .nav-inner { flex-wrap: nowrap; gap: 12px; }
+  .nav-links { flex-wrap: nowrap; gap: 18px; overflow-x: auto; scrollbar-width: none; }
+  .nav-links a { padding: 12px 0; white-space: nowrap; font-size: 13px; }
+  .fav-count { flex: none; font-size: 12px; }
+}
+
+footer a { color: inherit; }
